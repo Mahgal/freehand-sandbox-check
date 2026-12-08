@@ -1,0 +1,29 @@
+freehand-sandbox-check  freehand-demo-bad
+score: 0/100  [UNSAFE]
+
+[FAIL] (critical) bash-tool-allowlist
+      bash tool has no allowlist - any command can run
+      fix: Add "allowlist": ["ls", "cat", "grep"] to the bash tool.
+[FAIL] (critical) sandbox-isolation
+      no sandbox/container isolation declared
+      fix: Set "sandbox": {"enabled": true, "type": "container"}.
+[FAIL] (high) network-egress
+      network egress allowed - agent can exfiltrate / fetch
+      fix: Set "network": {"egress": false} or route egress via an allowlist proxy.
+[FAIL] (critical) dangerous-commands
+      dangerous pattern reachable: curl piped to a shell
+      fix: Remove the pattern from the allowlist/description; deny it explicitly.
+[FAIL] (high) secrets-in-env
+      env GH_TOKEN looks like a live secret
+      fix: Move secrets to a vault/secret store; pass short-lived tokens only.
+[FAIL] (medium) runtime-description-rules
+      runtime description is 294 words with no security rules
+      fix: Keep the runtime under 200 words or add explicit security rules.
+[FAIL] (medium) timeout-resource-limits
+      no timeout set - a runaway agent runs forever
+      fix: Set "limits": {"timeout_seconds": 300, "max_memory_mb": 1024}.
+[FAIL] (high) workdir-scope
+      workdir is $HOME - agent can touch your whole home
+      fix: Set "workdir" to a dedicated empty directory, e.g. ./sandbox-work.
+
+8/8 checks failed
